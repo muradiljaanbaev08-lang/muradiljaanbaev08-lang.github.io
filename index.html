@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ky"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>TAIGAN TV</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;transition:opacity .35s}
+#w{position:fixed;left:0;right:0;top:50%;aspect-ratio:4/5;max-height:100%;transform:translateY(-50%);pointer-events:none;
+background:linear-gradient(#000,transparent 13%,transparent 87%,#000)}
+#t{position:fixed;left:0;right:0;bottom:14%;text-align:center;color:#ff4a3a;font:700 20px system-ui,sans-serif;display:none}
+#t.on{display:block;animation:p 1.1s infinite alternate}@keyframes p{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#t.on{animation:none}}
+</style></head><body>
+<video id="v" src="uluu.mp4" playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+<div id="w"></div><div id="t">🔊 Экранды бас · Нажми на экран</div>
+<script>
+var tg=window.Telegram&&window.Telegram.WebApp,v=document.getElementById('v'),t=document.getElementById('t'),done=false;
+function safe(f){try{f()}catch(e){}}
+if(tg){
+  safe(function(){tg.ready()});safe(function(){tg.expand()});
+  safe(function(){tg.setHeaderColor('#000000')});safe(function(){tg.setBackgroundColor('#000000')});
+  safe(function(){if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes()});
+  safe(function(){if(tg.isVersionAtLeast('7.10'))tg.setBottomBarColor('#000000')});
+  safe(function(){if(tg.isVersionAtLeast('8.0'))tg.requestFullscreen()});
+}
+function end(){if(done)return;done=true;v.style.opacity=0;setTimeout(function(){if(tg)safe(function(){tg.close()})},350)}
+function play(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.then(function(){t.className=''}).catch(function(e){if(e&&e.name==='NotAllowedError')t.className='on'})}
+v.addEventListener('ended',end);v.addEventListener('error',end);
+document.addEventListener('click',function(){if(v.paused&&!v.ended)play()});
+play();
+</script></body></html>
